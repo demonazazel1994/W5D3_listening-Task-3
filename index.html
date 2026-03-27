@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit 5 Listening Task 3 - Ethics Conversation</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --line: #dbe3ef;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --correct-bg: #ecfdf5;
+      --correct-line: #10b981;
+      --correct-text: #065f46;
+      --incorrect-bg: #fef2f2;
+      --incorrect-line: #ef4444;
+      --incorrect-text: #991b1b;
+      --shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 160px);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    .wrap {
+      width: min(980px, calc(100% - 24px));
+      margin: 0 auto;
+      padding: 24px 0 48px;
+    }
+
+    .hero,
+    .question-card,
+    .results,
+    .controls {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      padding: 28px 22px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: #e8f0ff;
+      padding: 6px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .question-card {
+      padding: 20px 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-top {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .q-number {
+      flex: 0 0 auto;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #e8f0ff;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+    }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 3px 0 0;
+    }
+
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+      background: #fcfdff;
+    }
+
+    .option-label:hover {
+      border-color: #b8c8e6;
+      background: #f8fbff;
+    }
+
+    .option-label input {
+      margin-top: 2px;
+      accent-color: var(--primary);
+    }
+
+    .option-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 20px;
+    }
+
+    .gap-input {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-size: 1rem;
+    }
+
+    .feedback {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 14px;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: var(--correct-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: var(--correct-text);
+    }
+
+    .feedback.incorrect {
+      display: block;
+      background: var(--incorrect-bg);
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      color: var(--incorrect-text);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .reveal-tools {
+      margin-top: 12px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .transcript {
+      display: none;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .transcript.show {
+      display: block;
+    }
+
+    .transcript strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    audio {
+      width: 100%;
+    }
+
+    .controls {
+      position: sticky;
+      bottom: 12px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .controls-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 18px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+    }
+
+    .primary-btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .secondary-btn {
+      background: #eef2f7;
+      color: var(--text);
+    }
+
+    .secondary-btn:hover {
+      background: #e5ebf4;
+    }
+
+    .results {
+      margin-top: 24px;
+      padding: 22px;
+      display: none;
+    }
+
+    .results.show {
+      display: block;
+    }
+
+    .score-line {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      margin: 0 0 8px;
+    }
+
+    .score-sub {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .warning {
+      margin-top: 12px;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: none;
+    }
+
+    .note {
+      margin-top: 10px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 700px) {
+      .controls {
+        position: static;
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .button-row {
+        width: 100%;
+      }
+
+      .button-row button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Listening Practice</div>
+      <h1>Unit 5 Listening Task 3: Ethics Conversation</h1>
+      <p class="subtitle">Listen to each clip and choose the best answer. Answer all questions, then click <strong>Submit</strong>.</p>
+      <p class="note">Transcripts stay hidden until after submission. After submission, every question includes replay audio and a transcript toggle, whether the answer is correct or not.</p>
+    </section>
+
+    <main id="quiz"></main>
+
+    <div class="controls">
+      <div class="controls-text">Complete all 10 questions before submitting.</div>
+      <div class="button-row">
+        <button type="button" class="secondary-btn" id="resetBtn">Reset</button>
+        <button type="button" class="primary-btn" id="submitBtn">Submit</button>
+      </div>
+    </div>
+
+    <section class="results" id="results">
+      <p class="score-line" id="scoreLine">Your score: 0 / 10</p>
+      <p class="score-sub" id="scoreSub">0%</p>
+      <div class="warning" id="warningBox"></div>
+    </section>
+  </div>
+
+  <script>
+    // Original source audio supplied by the teacher:
+    // "Unit 5 Listening Task 3_Ethics Conversation.MP3"
+    // Because separate question audio filenames were not provided,
+    // this page expects prepared clips named Q1.mp3 to Q10.mp3.
+    // Suggested source ranges from the original recording are stored below.
+
+    const questions = [
+      {
+        id: 1,
+        type: 'multiple-choice',
+        question: "What is the main topic of Alex and Jordan's conversation?",
+        options: [
+          { value: 'a', text: 'The balance between ethics and profitability in business' },
+          { value: 'b', text: 'Environmental regulations for businesses' },
+          { value: 'c', text: 'Marketing strategies for ethical companies' },
+          { value: 'd', text: 'Employee rights in the workplace' }
+        ],
+        answer: 'a',
+        audio: 'Q1.mp3',
+        timeRange: { start: '00:00:02', end: '00:00:35' },
+        transcript: "Speaker 1: I've been thinking a lot about business ethics lately. I genuinely believe companies have a duty to prioritize ethical practices, even if it means sacrificing some profit. Speaker 2: I get where you're coming from, but I'm not sure I agree. A business's main goal is to make money. Without profit, it can't survive, let alone do anything for society. So while ethics matter, they shouldn't come before financial stability.",
+        explanation: 'The discussion focuses on how businesses should balance ethics and profit.'
+      },
+      {
+        id: 2,
+        type: 'multiple-choice',
+        question: "What is Jordan's primary argument about business priorities?",
+        options: [
+          { value: 'a', text: 'Businesses should prioritise ethics over profits.' },
+          { value: 'b', text: 'Companies should focus on marketing their ethical practices.' },
+          { value: 'c', text: 'Financial stability and profitability should come before ethical concerns.' },
+          { value: 'd', text: 'All businesses have the same resources to implement ethical practices.' }
+        ],
+        answer: 'c',
+        audio: 'Q2.mp3',
+        timeRange: { start: '00:00:21', end: '00:00:35' },
+        transcript: "Speaker 2: I get where you're coming from, but I'm not sure I agree. A business's main goal is to make money. Without profit, it can't survive, let alone do anything for society. So while ethics matter, they shouldn't come before financial stability.",
+        explanation: 'Jordan says profit and financial stability come first.'
+      },
+      {
+        id: 3,
+        type: 'multiple-choice',
+        question: 'According to Alex, what can be a long-term benefit of ethical business practices?',
+        options: [
+          { value: 'a', text: 'Increased government subsidies to cut costs' },
+          { value: 'b', text: 'Enhanced brand reputation and customer loyalty' },
+          { value: 'c', text: 'Reduced need for employee training and safety' },
+          { value: 'd', text: 'Elimination of competition in the market' }
+        ],
+        answer: 'b',
+        audio: 'Q3.mp3',
+        timeRange: { start: '00:01:24', end: '00:01:42' },
+        transcript: "Speaker 1: I believe it's possible to balance profitability with ethics. Some companies treat their employees fairly and protect the environment, yet they still turn a profit. It's about long-term thinking. Ethics can actually enhance a brand's reputation and customer loyalty.",
+        explanation: 'Alex says ethics can improve reputation and loyalty over time.'
+      },
+      {
+        id: 4,
+        type: 'multiple-choice',
+        question: 'What concern does Jordan express about companies that prioritise ethics too much?',
+        options: [
+          { value: 'a', text: 'They would benefit more eventually.' },
+          { value: 'b', text: 'Their products might become too expensive.' },
+          { value: 'c', text: 'They might need to fire staff or go out of business.' },
+          { value: 'd', text: 'They might face increased government regulation.' }
+        ],
+        answer: 'c',
+        audio: 'Q4.mp3',
+        timeRange: { start: '00:01:04', end: '00:01:21' },
+        transcript: "Speaker 2: I understand that, but businesses often have to make hard choices to stay competitive. If they focus too much on ethics, they risk losing out to competitors and could end up laying off employees or even going out of business. Wouldn't that do more harm in the end?",
+        explanation: 'Jordan worries that excessive focus on ethics could lead to layoffs or business failure.'
+      },
+      {
+        id: 5,
+        type: 'multiple-choice',
+        question: 'What does Alex suggest about consumer preferences?',
+        options: [
+          { value: 'a', text: 'Consumers care more about price and convenience.' },
+          { value: 'b', text: 'Many consumers are willing to pay more for ethical products.' },
+          { value: 'c', text: "Consumers don't trust companies that claim to be ethical." },
+          { value: 'd', text: 'Ethics means significant changes in company practice.' }
+        ],
+        answer: 'b',
+        audio: 'Q5.mp3',
+        timeRange: { start: '00:02:09', end: '00:02:29' },
+        transcript: "Speaker 1: I think you're underestimating consumers. Many people are willing to pay a little more for a company they believe in. When a business is transparent about its ethical practices, it builds trust and a loyal customer base. Sometimes that honesty and integrity is exactly what appeals to consumers.",
+        explanation: 'Alex argues that many consumers will pay a little more for ethical companies.'
+      },
+      {
+        id: 6,
+        type: 'multiple-choice',
+        question: "What does Jordan believe about most consumers' priorities?",
+        options: [
+          { value: 'a', text: 'They prioritise affordability and convenience over ethics.' },
+          { value: 'b', text: 'They choose the most ethical option regardless of price.' },
+          { value: 'c', text: "They don't care about business practices." },
+          { value: 'd', text: 'They prefer companies that focus on ethics.' }
+        ],
+        answer: 'a',
+        audio: 'Q6.mp3',
+        timeRange: { start: '00:02:37', end: '00:02:47' },
+        transcript: "Speaker 2: You're right that some consumers care about ethics, but most prioritize affordability and convenience. So while ethics can work as a niche strategy, I don't think it should be the main focus for most businesses.",
+        explanation: 'Jordan says most consumers mainly care about affordability and convenience.'
+      },
+      {
+        id: 7,
+        type: 'multiple-choice',
+        question: 'How do Alex and Jordan conclude their conversation?',
+        options: [
+          { value: 'a', text: 'They remain completely opposed in their viewpoints.' },
+          { value: 'b', text: 'They agree that ethics should always come before profits.' },
+          { value: 'c', text: 'They note that ethics and profitability should be balanced.' },
+          { value: 'd', text: 'They decide that further discussion is pointless.' }
+        ],
+        answer: 'c',
+        audio: 'Q7.mp3',
+        timeRange: { start: '00:06:10', end: '00:06:52' },
+        transcript: "Speaker 2: Maybe we'll have to agree to disagree. I still think that profitability and job security are top priorities. But I can see your point about the potential long-term benefits of ethical practices. Speaker 1: And I respect your views as well. Profitability is crucial, of course. Maybe the best path forward is a balance where businesses can be both successful and ethical. It's not an easy balance, but it's worth striving for. Speaker 2: I suppose that would be ideal. Maybe as the economy evolves, more companies will find a way to strike that balance.",
+        explanation: 'They end by recognising that a balance between ethics and profitability is the ideal goal.'
+      },
+      {
+        id: 8,
+        type: 'multiple-choice',
+        question: 'What attitude does Alex demonstrate throughout the conversation?',
+        options: [
+          { value: 'a', text: "Dismissive of Jordan's practical business concerns" },
+          { value: 'b', text: 'Suggesting that only large corporations can afford to be ethical' },
+          { value: 'c', text: 'Insisting that businesses must sacrifice all profits for ethics' },
+          { value: 'd', text: 'Advocating for balance while maintaining ethical priorities' }
+        ],
+        answer: 'd',
+        audio: 'Q8.mp3',
+        timeRange: { start: '00:06:27', end: '00:06:43' },
+        transcript: "Speaker 1: And I respect your views as well. Profitability is crucial, of course. Maybe the best path forward is a balance where businesses can be both successful and ethical. It's not an easy balance, but it's worth striving for.",
+        explanation: 'Alex consistently supports ethical practice, but also accepts the need for balance.'
+      },
+      {
+        id: 9,
+        type: 'multiple-choice',
+        question: 'What does Alex think is still valuable about ethical marketing, even with imperfect motives?',
+        options: [
+          { value: 'a', text: 'The increased profit they make from deceptive advertising.' },
+          { value: 'b', text: 'The positive outcomes that their actions might create.' },
+          { value: 'c', text: 'The fact that consumers never notice the difference.' },
+          { value: 'd', text: 'The chance to compete more directly with larger companies.' }
+        ],
+        answer: 'b',
+        audio: 'Q9.mp3',
+        timeRange: { start: '00:04:32', end: '00:04:51' },
+        transcript: "Speaker 1: I agree that greenwashing or faking ethics is a problem. But some companies genuinely care about their impact. And even if part of it is from marketing, if it leads to positive outcomes, that's still a benefit. Small improvements add up.",
+        explanation: 'Alex says that even when marketing motives are imperfect, positive outcomes still matter.'
+      },
+      {
+        id: 10,
+        type: 'multiple-choice',
+        question: "Why does Jordan think it's harder for small businesses to be ethical?",
+        options: [
+          { value: 'a', text: 'They care less about their reputation than large companies do.' },
+          { value: 'b', text: 'They face more pressure from consumers to lower prices.' },
+          { value: 'c', text: 'They often lack the same resources that large companies have.' },
+          { value: 'd', text: 'Their employees are not interested in ethical practices.' }
+        ],
+        answer: 'c',
+        audio: 'Q10.mp3',
+        timeRange: { start: '00:05:35', end: '00:05:49' },
+        transcript: "Speaker 2: But many businesses run on tight margins. For them, ethical choices are sometimes a luxury they can't afford. It's easier for big corporations, but smaller businesses might struggle to keep up.",
+        explanation: 'Jordan believes smaller businesses often have fewer resources and tighter margins, which makes ethical choices harder.'
+      }
+    ];
+
+    const quiz = document.getElementById('quiz');
+    const submitBtn = document.getElementById('submitBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const results = document.getElementById('results');
+    const scoreLine = document.getElementById('scoreLine');
+    const scoreSub = document.getElementById('scoreSub');
+    const warningBox = document.getElementById('warningBox');
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalize(text) {
+      return String(text || '').trim().toLowerCase();
+    }
+
+    function renderQuestion(question) {
+      let inputHtml = '';
+
+      if (question.type === 'multiple-choice' || question.type === 'true-false') {
+        inputHtml = `
+          <div class="options">
+            ${question.options.map(option => `
+              <label class="option-label">
+                <input type="radio" name="q${question.id}" value="${escapeHtml(option.value)}">
+                <span class="option-letter">${escapeHtml(option.value)}.</span>
+                <span>${escapeHtml(option.text)}</span>
+              </label>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      if (question.type === 'gap-fill') {
+        inputHtml = `
+          <input
+            class="gap-input"
+            type="text"
+            name="q${question.id}"
+            placeholder="Type your answer here"
+            autocomplete="off"
+          >
+        `;
+      }
+
+      return `
+        <section class="question-card" id="card-${question.id}">
+          <div class="question-top">
+            <div class="q-number">${question.id}</div>
+            <p class="q-text">${escapeHtml(question.question)}</p>
+          </div>
+          ${inputHtml}
+          <div class="feedback" id="feedback-${question.id}"></div>
+        </section>
+      `;
+    }
+
+    function renderQuiz() {
+      quiz.innerHTML = questions.map(renderQuestion).join('');
+    }
+
+    function getUserAnswer(question) {
+      if (question.type === 'multiple-choice' || question.type === 'true-false') {
+        const selected = document.querySelector(`input[name="q${question.id}"]:checked`);
+        return selected ? selected.value : '';
+      }
+
+      if (question.type === 'gap-fill') {
+        const input = document.querySelector(`input[name="q${question.id}"]`);
+        return input ? input.value : '';
+      }
+
+      return '';
+    }
+
+    function isCorrect(question, userAnswer) {
+      if (question.type === 'gap-fill') {
+        const accepted = Array.isArray(question.answer) ? question.answer : [question.answer];
+        return accepted.some(item => normalize(item) === normalize(userAnswer));
+      }
+
+      return normalize(userAnswer) === normalize(question.answer);
+    }
+
+    function stopOtherAudio(currentAudio) {
+      document.querySelectorAll('audio').forEach(audio => {
+        if (audio !== currentAudio) {
+          audio.pause();
+          audio.currentTime = 0;
+        }
+      });
+    }
+
+    function attachAudioLock() {
+      document.querySelectorAll('audio').forEach(audio => {
+        audio.addEventListener('play', () => stopOtherAudio(audio));
+      });
+    }
+
+    function buildReviewTools(question) {
+      const acceptedAnswer = question.options
+        ? (question.options.find(opt => normalize(opt.value) === normalize(question.answer))?.text || question.answer)
+        : (Array.isArray(question.answer) ? question.answer.join(' / ') : question.answer);
+
+      return `
+        <div class="reveal-tools">
+          <audio controls preload="none" src="${escapeHtml(question.audio)}"></audio>
+          <button type="button" class="secondary-btn transcript-toggle" data-target="transcript-${question.id}">
+            Show transcript
+          </button>
+          <div class="transcript" id="transcript-${question.id}">
+            <strong>Transcript</strong>
+            <div>${escapeHtml(question.transcript)}</div>
+          </div>
+          <div><strong>Correct answer:</strong> ${escapeHtml(acceptedAnswer)}</div>
+          <div><strong>Feedback:</strong> ${escapeHtml(question.explanation)}</div>
+        </div>
+      `;
+    }
+
+    function handleSubmit() {
+      const unanswered = [];
+      let score = 0;
+
+      questions.forEach(question => {
+        const userAnswer = getUserAnswer(question);
+        const feedback = document.getElementById(`feedback-${question.id}`);
+
+        if (!userAnswer) {
+          unanswered.push(question.id);
+          feedback.className = 'feedback';
+          feedback.innerHTML = '';
+          return;
+        }
+
+        if (isCorrect(question, userAnswer)) {
+          score += 1;
+          feedback.className = 'feedback correct';
+          feedback.innerHTML = `
+            <div class="feedback-title">Correct</div>
+            ${buildReviewTools(question)}
+          `;
+        } else {
+          feedback.className = 'feedback incorrect';
+          feedback.innerHTML = `
+            <div class="feedback-title">Incorrect</div>
+            ${buildReviewTools(question)}
+          `;
+        }
+      });
+
+      if (unanswered.length) {
+        results.classList.add('show');
+        warningBox.style.display = 'block';
+        warningBox.textContent = `Please answer all questions before submitting. Missing: ${unanswered.join(', ')}`;
+        scoreLine.textContent = `Current score: ${score} / ${questions.length}`;
+        scoreSub.textContent = 'Submission incomplete';
+        results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        attachAudioLock();
+        attachTranscriptToggles();
+        return;
+      }
+
+      warningBox.style.display = 'none';
+      const percentage = Math.round((score / questions.length) * 100);
+      scoreLine.textContent = `Your score: ${score} / ${questions.length}`;
+      scoreSub.textContent = `${percentage}%`;
+      results.classList.add('show');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      attachAudioLock();
+      attachTranscriptToggles();
+    }
+
+    function attachTranscriptToggles() {
+      document.querySelectorAll('.transcript-toggle').forEach(button => {
+        if (button.dataset.bound === 'yes') return;
+        button.dataset.bound = 'yes';
+
+        button.addEventListener('click', () => {
+          const panel = document.getElementById(button.dataset.target);
+          if (!panel) return;
+          const isOpen = panel.classList.toggle('show');
+          button.textContent = isOpen ? 'Hide transcript' : 'Show transcript';
+        });
+      });
+    }
+
+    function resetQuiz() {
+      stopOtherAudio(null);
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+      });
+      document.querySelectorAll('input[type="text"]').forEach(input => {
+        input.value = '';
+      });
+      document.querySelectorAll('.feedback').forEach(box => {
+        box.className = 'feedback';
+        box.innerHTML = '';
+      });
+      results.classList.remove('show');
+      warningBox.style.display = 'none';
+      scoreLine.textContent = `Your score: 0 / ${questions.length}`;
+      scoreSub.textContent = '0%';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    renderQuiz();
+    submitBtn.addEventListener('click', handleSubmit);
+    resetBtn.addEventListener('click', resetQuiz);
+  </script>
+</body>
+</html>
